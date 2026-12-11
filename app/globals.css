@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand: #44287a;
+  --color-aqua: #9fe3d6;
+  --color-teal: #0a7c72;
+  --color-teal-dark: #086259;
+  --color-ink: #06302c;
+  --color-night: #0c423d;
+  --color-mist: #f2fbf9;
+  --color-mint: #cdefe9;
+  --color-tint: #e3f6f2;
+  --color-body: #2b2b2b;
+  --color-muted: #4d615e;
+  --color-amber: #f2b84b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-rise: rise 0.25s ease-out;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    background: var(--color-mist);
+    color: var(--color-body);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .section {
+    padding-block: 4.5rem;
+
+    @media (min-width: 64rem) {
+      padding-block: 7rem;
+    }
+  }
+
+  /* A tile in the page colour whose inverse corners make it read as a cut-out. */
+  .notch {
+    --r: 1.75rem;
+    position: absolute;
+    z-index: 1;
+    background: var(--color-mist);
+    padding: 0 0 0.625rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: var(--r);
+      height: var(--r);
+    }
+  }
+
+  .notch-tl {
+    top: 0;
+    left: 0;
+    padding-right: 0.625rem;
+    border-bottom-right-radius: var(--r);
+
+    &::before {
+      top: 0;
+      left: 100%;
+    }
+
+    &::after {
+      top: 100%;
+      left: 0;
+    }
+
+    &::before,
+    &::after {
+      background: radial-gradient(circle at 100% 100%, transparent var(--r), var(--color-mist) calc(var(--r) + 0.5px));
+    }
+  }
+
+  .notch-tr {
+    top: 0;
+    right: 0;
+    padding-left: 0.625rem;
+    border-bottom-left-radius: var(--r);
+
+    &::before {
+      top: 0;
+      right: 100%;
+    }
+
+    &::after {
+      top: 100%;
+      right: 0;
+    }
+
+    &::before,
+    &::after {
+      background: radial-gradient(circle at 0 100%, transparent var(--r), var(--color-mist) calc(var(--r) + 0.5px));
+    }
+  }
+
+  /* Bottom-right tile of the hero. */
+  .notch-br {
+    right: 0;
+    bottom: 0;
+    padding: 0.625rem 0 0 0.625rem;
+    border-top-left-radius: var(--r);
+
+    &::before {
+      right: 100%;
+      bottom: 0;
+    }
+
+    &::after {
+      right: 0;
+      bottom: 100%;
+    }
+
+    &::before,
+    &::after {
+      background: radial-gradient(circle at 0 0, transparent var(--r), var(--color-mist) calc(var(--r) + 0.5px));
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: 0.625rem 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      translate 0.2s;
+
+    &:hover:not(:disabled) {
+      translate: 0 -2px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  .btn-teal {
+    background: var(--color-teal);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: var(--color-teal-dark);
+    }
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--color-ink);
+
+    &:hover {
+      background: var(--color-mint);
+    }
+  }
+
+  .btn-outline {
+    border-color: var(--color-teal);
+    color: var(--color-teal-dark);
+
+    &:hover:not(:disabled) {
+      background: var(--color-lilac);
+    }
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
