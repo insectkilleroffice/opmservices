@@ -99,11 +99,12 @@ export function ChatWidget({ request, onOpen }: Props) {
       <button
         type="button"
         onClick={() => onOpen()}
-        className={`btn btn-teal fixed right-4 bottom-4 z-40 shadow-xl shadow-ink/30 sm:right-6 sm:bottom-6 ${covering ? "invisible" : ""}`}
+        className={`fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full border-2 border-white/80 bg-ink text-white shadow-xl shadow-ink/30 transition hover:-translate-y-0.5 hover:bg-teal sm:right-6 sm:bottom-6 ${covering ? "invisible" : ""}`}
         aria-haspopup="dialog"
+        aria-label="Chat with us"
+        title="Chat with us"
       >
-        <Icon name="chat" />
-        Chat with us
+        <Icon name="chat" className="size-7" />
       </button>
 
       <dialog
@@ -201,12 +202,12 @@ function useCoversContent() {
   useEffect(() => {
     const check = () => {
       const card = document.querySelector("[data-keep-clear]")?.getBoundingClientRect();
-      // The button takes up roughly the bottom 72px and rightmost 210px.
+      // The button takes up roughly the bottom and rightmost 80px.
       setCovers(
         Boolean(card?.width) &&
-          card!.bottom > window.innerHeight - 72 &&
+          card!.bottom > window.innerHeight - 80 &&
           card!.top < window.innerHeight - 24 &&
-          card!.right > window.innerWidth - 210,
+          card!.right > window.innerWidth - 80,
       );
     };
     check();

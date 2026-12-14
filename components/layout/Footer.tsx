@@ -1,8 +1,8 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
-import { QuoteButton } from "@/components/ui/QuoteButton";
 import { FULL_ADDRESS, SITE } from "@/lib/site";
+import { FooterAsk } from "./FooterAsk";
 
 const QUICK_LINKS = [
   ["Home", "#home"],
@@ -30,31 +30,27 @@ async function currentYear() {
 
 export async function Footer() {
   const year = await currentYear();
-  const heading = "text-sm font-bold uppercase tracking-[0.18em] text-aqua";
-  const link = "py-1.5 text-white/80 underline-offset-4 hover:text-white hover:underline";
+  const heading = "text-base font-bold text-white";
+  const link = "py-1.5 text-sm text-white/65 underline-offset-4 hover:text-white hover:underline";
+  const contact = `${link} flex items-start gap-3 [overflow-wrap:anywhere]`;
 
   return (
-    <footer className="bg-ink pt-16 pb-28 text-white sm:pb-24">
-      <div className="shell grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.5fr] lg:gap-8">
+    <footer className="bg-ink pt-16 pb-28 text-white sm:pb-10">
+      <div className="shell grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.9fr_1.4fr] lg:gap-8">
         <div>
           <Image
             src="/images/brand/logo-light.png"
             alt={SITE.name}
             width={520}
             height={134}
-            sizes="220px"
-            className="h-14 w-auto"
+            sizes="180px"
+            className="h-12 w-auto"
           />
-          <p className="mt-5 font-display text-2xl">{SITE.slogan}</p>
-          <p className="mt-2 text-white/70">Pest control for homes and businesses.</p>
-          <p className="mt-6 flex max-w-xs gap-3 text-white/80">
-            <Icon name="pin" className="mt-0.5 shrink-0 text-aqua" />
-            {FULL_ADDRESS}
+          <p className="mt-6 font-display text-3xl">{SITE.slogan}</p>
+          <p className="mt-3 max-w-xs text-sm text-white/65">
+            Pest control for <strong className="text-white">homes and businesses</strong> in Karachi.
           </p>
-          <QuoteButton className="btn btn-teal mt-6">
-            <Icon name="chat" />
-            Chat for a Quote
-          </QuoteButton>
+          <FooterAsk />
         </div>
 
         <nav aria-label="Quick links">
@@ -84,26 +80,36 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className={heading}>Contact</h2>
+          <h2 className={heading}>Contact Us</h2>
           <ul className="mt-4 space-y-1">
             <li>
-              <a href={SITE.phoneHref} className={`${link} flex items-center gap-3`}>
-                <Icon name="phone" className="shrink-0 text-aqua" />
+              <a href={SITE.phoneHref} className={contact}>
+                <Icon name="phone" className="size-5 shrink-0 text-white" />
                 {SITE.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${SITE.email}`} className={`${link} flex items-center gap-3 [overflow-wrap:anywhere]`}>
-                <Icon name="mail" className="shrink-0 text-aqua" />
+              <a href={`mailto:${SITE.email}`} className={contact}>
+                <Icon name="mail" className="size-5 shrink-0 text-white" />
                 {SITE.email}
               </a>
             </li>
-            <li className="flex items-center gap-3 py-1.5 text-white/80">
-              <Icon name="pin" className="shrink-0 text-aqua" />
-              {SITE.cities.join(" · ")}
+            <li>
+              <a href="#location" className={contact}>
+                <Icon name="pin" className="size-5 shrink-0 text-white" />
+                {FULL_ADDRESS}
+              </a>
             </li>
           </ul>
-          <ul className="mt-5 flex gap-3">
+        </div>
+      </div>
+
+      <div className="shell mt-12">
+        <div className="flex flex-col items-center gap-5 border-t border-white/10 pt-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <p className="text-center text-sm text-white/60 lg:text-left">
+            © {year} {SITE.name}. All rights reserved.
+          </p>
+          <ul className="flex gap-3">
             {SOCIALS.map((social) => (
               <li key={social.label}>
                 <a
@@ -111,20 +117,14 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="grid size-12 place-items-center rounded-full bg-night hover:bg-teal-dark"
+                  className="grid size-10 place-items-center rounded-full border border-white/35 text-white/75 transition-colors hover:border-white hover:text-white"
                 >
-                  <Icon name={social.icon} />
+                  <Icon name={social.icon} className="size-5" />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-      </div>
-
-      <div className="shell mt-14">
-        <p className="border-t border-white/15 pt-6 text-sm text-white/65">
-          © {year} {SITE.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   );
